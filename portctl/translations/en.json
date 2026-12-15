@@ -48,6 +48,10 @@
     "refresh_interval": {
       "description": "Seconds between port scans",
       "label": "Refresh interval"
+    },
+    "show_label": {
+      "description": "Show the listening port count next to the bar icon. Turn off to keep the icon only.",
+      "label": "Show label"
     }
   },
   "title": "Portctl"

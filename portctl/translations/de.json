@@ -48,6 +48,10 @@
     "refresh_interval": {
       "description": "Sekunden zwischen den Port-Scans",
       "label": "Aktualisierungsintervall"
+    },
+    "show_label": {
+      "description": "Die Anzahl lauschender Ports neben dem Leisten-Symbol anzeigen. Ausschalten, um nur das Symbol zu behalten.",
+      "label": "Beschriftung anzeigen"
     }
   },
   "title": "Portctl"

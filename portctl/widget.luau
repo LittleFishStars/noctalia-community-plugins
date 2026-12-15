@@ -4,11 +4,17 @@
 -- Falls back to service total when panel not open.
 
 local visibleCount = nil  -- set by panel on each render
+local lastCount = 0
 
 local function applyCount(n)
+  lastCount = n
   barWidget.setVisible(n > 0)
   barWidget.setGlyph(noctalia.getConfig("glyph") or "plug")
-  barWidget.setText(tostring(n))
+  if noctalia.getConfig("show_label") == false then
+    barWidget.setText("")
+  else
+    barWidget.setText(tostring(n))
+  end
 end
 
 -- Panel publishes filtered count on every render
@@ -37,4 +43,8 @@ end
 
 function onClick()
   noctalia.togglePanel("rxtsel/portctl:panel")
+end
+
+function onConfigChanged()
+  applyCount(lastCount)
 end
