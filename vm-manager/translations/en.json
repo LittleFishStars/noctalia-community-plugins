@@ -43,6 +43,10 @@
     "poll_interval": {
       "description": "How often the service re-reads VM state from libvirt.",
       "label": "Poll interval (seconds)"
+    },
+    "show_label": {
+      "description": "Show the running/total VM count next to the bar icon. The tooltip still shows full state when hidden.",
+      "label": "Show label"
     }
   },
   "widget": {

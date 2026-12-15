@@ -8,6 +8,12 @@
 
 local PANEL_ID = "tiobaka/vm-manager:manager"
 
+local showLabel = true
+
+local function loadConfig()
+	showLabel = noctalia.getConfig("show_label") ~= false
+end
+
 local snapshot = noctalia.state.get("vms") or {
 	vms = {},
 	running = 0,
@@ -22,7 +28,7 @@ local function render()
 	if snapshot.error ~= nil then
 		barWidget.setGlyph("alert-triangle")
 		barWidget.setGlyphColor("error")
-		barWidget.setText("err")
+		barWidget.setText(showLabel and "err" or "")
 		barWidget.setTooltip(noctalia.tr("widget.error") .. "\n" .. snapshot.error)
 		return
 	end
@@ -33,7 +39,11 @@ local function render()
 	else
 		barWidget.setGlyphColor("on_surface")
 	end
-	barWidget.setText((snapshot.running or 0) .. "/" .. (snapshot.total or 0))
+	if showLabel then
+		barWidget.setText((snapshot.running or 0) .. "/" .. (snapshot.total or 0))
+	else
+		barWidget.setText("")
+	end
 	barWidget.setTooltip(noctalia.tr("widget.tooltip", {
 		running = tostring(snapshot.running or 0),
 		paused = tostring(snapshot.paused or 0),
@@ -52,6 +62,11 @@ function update()
 	render()
 end
 
+function onConfigChanged()
+	loadConfig()
+	render()
+end
+
 function onClick()
 	noctalia.togglePanel(PANEL_ID)
 end
@@ -60,4 +75,5 @@ function onRightClick()
 	noctalia.openSettings()
 end
 
+loadConfig()
 render()
