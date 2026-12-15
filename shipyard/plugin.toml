@@ -54,6 +54,13 @@ id = "shipyard"
 entry = "widget.luau"
 
   [[widget.setting]]
+  key = "show_label"
+  type = "bool"
+  label_key = "settings.widget.show_label.label"
+  description_key = "settings.widget.show_label.description"
+  default = true
+
+  [[widget.setting]]
   key = "show_stats"
   type = "bool"
   label_key = "settings.widget.show_stats.label"
