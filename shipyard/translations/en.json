@@ -225,14 +225,14 @@
       "description": "Interval in seconds to update active container CPU and memory stats while panel is viewed.",
       "label": "Stats Refresh Interval"
     },
+    "show_label": {
+      "description": "Show the running container count (and optional CPU usage) beside the bar icon. Turn off to keep the icon only.",
+      "label": "Show label"
+    },
     "widget": {
       "glyph": {
         "description": "Icon displayed in the bar widget.",
         "label": "Widget Icon"
-      },
-      "show_label": {
-        "description": "Show the running container count (and optional CPU usage) beside the bar icon. Turn off to keep the icon only.",
-        "label": "Show label"
       },
       "show_stats": {
         "description": "Display live daemon usage percentages directly in the status bar widget.",

@@ -44,6 +44,13 @@ label_key = "settings.confirm_destructive.label"
 description_key = "settings.confirm_destructive.description"
 default = true
 
+[[setting]]
+key = "show_label"
+type = "bool"
+label_key = "settings.show_label.label"
+description_key = "settings.show_label.description"
+default = true
+
 # --- Entries ---
 [[service]]
 id = "daemon"
@@ -52,13 +59,6 @@ entry = "service.luau"
 [[widget]]
 id = "shipyard"
 entry = "widget.luau"
-
-  [[widget.setting]]
-  key = "show_label"
-  type = "bool"
-  label_key = "settings.widget.show_label.label"
-  description_key = "settings.widget.show_label.description"
-  default = true
 
   [[widget.setting]]
   key = "show_stats"

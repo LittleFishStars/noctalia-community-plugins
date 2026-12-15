@@ -225,14 +225,14 @@
       "description": "查看面板时更新运行中容器 CPU 与内存状态的间隔（秒）。",
       "label": "状态刷新间隔"
     },
+    "show_label": {
+      "description": "在状态栏图标旁显示运行中的容器数量（以及可选的 CPU 占用）。关闭后仅保留图标。",
+      "label": "显示标签"
+    },
     "widget": {
       "glyph": {
         "description": "状态栏挂件中显示的图标。",
         "label": "挂件图标"
-      },
-      "show_label": {
-        "description": "在状态栏图标旁显示运行中的容器数量（以及可选的 CPU 占用）。关闭后仅保留图标。",
-        "label": "显示标签"
       },
       "show_stats": {
         "description": "直接在状态栏挂件中显示守护进程的实时占用百分比。",
